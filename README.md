@@ -1,53 +1,272 @@
-# Getting Started with Create React App
+# Registration Form Web Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fully functional registration form web application built with React, featuring comprehensive client-side validation, cascading dropdowns, and automated E2E testing with Cypress.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+### Form Fields
+- **First Name** (Required)
+- **Last Name** (Required)
+- **Email** (Required with validation)
+- **Phone Number** (Required with country code validation)
+- **Age** (Optional)
+- **Gender** (Required - Radio buttons: Male, Female, Other)
+- **Address** (Optional)
+- **Country** (Dropdown with USA, India, UK)
+- **State** (Cascading dropdown based on Country)
+- **City** (Cascading dropdown based on State)
+- **Password** (Required with strength meter)
+- **Confirm Password** (Required with match validation)
+- **Terms & Conditions** (Required checkbox)
+
+### Validation Features
+✅ **Client-Side Validation**
+- All required fields validated before submission
+- Invalid fields highlighted in **red** with inline error messages
+- Submit button disabled until all required fields are valid
+
+✅ **Email Validation**
+- Rejects disposable email domains (tempmail.com, mailinator.com)
+- Standard email format validation
+
+✅ **Phone Validation**
+- Requires country code (starts with `+`) when country is selected
+- Format validation
+
+✅ **Password Features**
+- Real-time password strength meter (Weak / Medium / Strong)
+- Password match validation
+- Visual strength indicators with color coding
+
+✅ **Cascading Dropdowns**
+- Country selection enables State dropdown
+- State selection enables City dropdown
+- Dynamic data loading based on selection
+
+✅ **User Feedback**
+- ✅ Success alert on successful registration
+- ❌ Error alert at top of form when validation fails
+- Inline error messages for each invalid field
+- Clear success message: "Registration Successful! Your profile has been submitted successfully."
+
+## 🛠️ Tech Stack
+
+- **Frontend Framework:** React 19.2.4
+- **Styling:** CSS3 (Custom responsive styles)
+- **Testing:** Cypress (E2E Testing)
+- **Build Tool:** React Scripts
+- **Package Manager:** npm
+
+## 📁 Project Structure
+
+```
+registration_sys/
+├── public/
+│   ├── index.html
+│   ├── manifest.json
+│   └── robots.txt
+├── src/
+│   ├── components/
+│   │   ├── InputField.jsx          # Reusable input component
+│   │   ├── PasswordStrength.jsx    # Password strength indicator
+│   │   └── RegistrationForm.jsx    # Main registration form
+│   ├── styles/
+│   │   └── form.css                # Form styling
+│   ├── utils/
+│   │   └── validators.js           # Validation functions
+│   ├── App.js                      # Main app component
+│   ├── App.css
+│   ├── index.js
+│   └── index.css
+├── cypress/
+│   ├── e2e/
+│   │   └── registration.cy.js      # 15 automated test cases
+│   └── support/
+│       ├── commands.js              # Custom Cypress commands
+│       └── e2e.js
+├── cypress.config.js
+├── package.json
+└── README.md
+```
+
+## 🚦 Getting Started
+
+### Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd registration_sys
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
+
+4. **Open in browser**
+   
+   The app will automatically open at [http://localhost:3000](http://localhost:3000)
+
+## 🧪 Running Tests
+
+### Cypress E2E Tests (15 Test Cases)
+
+#### Option 1: Interactive Mode (GUI)
+
+```bash
+# Make sure the app is running first
+npm start
+
+# In a new terminal, navigate to parent directory
+cd ..
+npx cypress open
+```
+
+Select "E2E Testing" → Choose Browser → Click on `registration.cy.js`
+
+#### Option 2: Headless Mode
+
+```bash
+# From parent directory
+cd ..
+npx cypress run
+```
+
+### Test Coverage
+
+The test suite includes **15 comprehensive test cases**:
+
+1. ✅ Form loads with all required fields
+2. ✅ Submit button disabled initially
+3. ✅ Successful registration with valid data
+4. ✅ Email validation (rejects disposable domains)
+5. ✅ Phone validation (requires country code)
+6. ✅ Password strength meter (Weak/Medium/Strong)
+7. ✅ Password mismatch validation
+8. ✅ Cascading Country → State → City dropdowns
+9. ✅ Required field validation
+10. ✅ Terms & conditions requirement
+11. ✅ Gender radio button selection
+12. ✅ Field highlighting in red on error
+13. ✅ Error alert at top of form
+14. ✅ Multiple country selections
+15. ✅ Complete end-to-end registration workflow
+
+## 📋 Available Scripts
 
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the app in development mode at [http://localhost:3000](http://localhost:3000)
 
 ### `npm run build`
+Builds the app for production to the `build` folder
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### `npm test`
+Launches the test runner in interactive watch mode
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### `npx cypress open`
+Opens Cypress Test Runner (GUI mode)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### `npx cypress run`
+Runs Cypress tests in headless mode
 
-### `npm run eject`
+## 🎨 Features Showcase
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Form Validation
+- Real-time validation on field changes
+- Dynamic error messages
+- Visual feedback with red borders and error text
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Password Strength Meter
+- **Weak** (Red): Less than 6 characters
+- **Medium** (Orange): 6+ characters
+- **Strong** (Green): Uppercase + numbers
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Cascading Location Selection
+- Select Country → Available States load
+- Select State → Available Cities load
+- Dynamic enable/disable of dropdowns
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### User Experience
+- Clean, modern UI with responsive design
+- Clear error and success messages
+- Disabled submit button prevents invalid submissions
+- Smooth form interactions
 
-## Learn More
+## 🔧 Customization
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Adding More Countries/States/Cities
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Edit the `countryData` object in `src/components/RegistrationForm.jsx`:
 
-### Code Splitting
+```javascript
+const countryData = {
+  USA: {
+    states: {
+      California: ["Los Angeles", "San Francisco", "San Diego"],
+      // Add more states
+    }
+  },
+  // Add more countries
+};
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Adding More Disposable Email Domains
+
+Edit `src/utils/validators.js`:
+
+```javascript
+const disposableDomains = ["tempmail.com", "mailinator.com", "yourdomain.com"];
+```
+
+## 📝 Requirements Fulfilled
+
+This project fulfills all requirements for the Frugal Testing Assignment:
+
+### Part 1: Web Page Development ✅
+- Complete registration form with all required fields
+- Clean, user-friendly interface
+- Responsive design
+
+### Part 2: Client-Side Validation ✅
+- All validation rules implemented
+- Real-time field validation
+- Password strength meter
+- Email domain validation
+- Phone number country code validation
+- Success/Error alerts
+
+### Part 3: Automated Testing ✅
+- 15 comprehensive Cypress E2E tests
+- All form features tested
+- Validation scenarios covered
+- Complete user workflows automated
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+## 📄 License
+
+This project is for educational purposes.
+
+## 👨‍💻 Author
+
+Harsh
+
+---
+
+**Made with ❤️ using React and Cypress**
 
 ### Analyzing the Bundle Size
 
